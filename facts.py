@@ -138,28 +138,4 @@ psb.grid(column=4, row=2, sticky=tk.NS)
 
 prime_lst.config(yscrollcommand=psb.set)
 
-helpVar = tk.StringVar()
-
-try:
-    with open("facts.help", "r", encoding="utf-8") as helpfile:
-        helpVar.set(helpfile.read())
-
-except Exception as e:
-    print(f"Error: Missing help file!\n\n{e}")
-
-
-def showHelp():
-    helpwin = tk.Toplevel(win)
-
-    helptxt = tk.Label(helpwin, textvariable=helpVar, justify=tk.LEFT)
-
-    helptxt.grid(column=0, row=0, ipadx=16, ipady=9, sticky=tk.NSEW)
-
-    closehelp_btn = tk.Button(helpwin, text="Close", command=helpwin.destroy)
-    closehelp_btn.grid(row=1, column=0, sticky=tk.EW)
-
-
-help_btn = tk.Button(win, text="Help", command=showHelp)
-help_btn.grid(row=0, column=3, sticky=tk.EW)
-
 win.mainloop()
